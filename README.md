@@ -41,6 +41,7 @@ src/
 │   └── catalog.test.js                # Node test suite for catalog utilities
 ├── components/
 │   ├── common/
+│   │   ├── LoadingScreen.jsx          # Sage/blush themed preloader overlay with progress bar
 │   │   ├── PillButton.jsx             # Foodily pill CTA buttons with circular sprite icons
 │   │   └── SectionTitle.jsx           # Script subtitle + bold heading + botanical `.sec-separate` divider
 │   ├── layout/
@@ -145,7 +146,13 @@ All animations are defined in `src/index.css` and orchestrated through React sta
 4. **Header & Sticky Bar**:
    - **Sticky Header**: `window.scrollY > 90` mounts the fixed header with `fadeInDown` (`animate-sticky-in`, `0.45s cubic-bezier(0.16, 1, 0.3, 1)`).
 
-5. **Accessibility (`prefers-reduced-motion`)**:
+5. **Loading Screen & Progress Bar (`LoadingScreen.jsx`)**:
+   - **Why a loading bar shows**:
+     - Prevents **FOUT** (Flash of Unstyled Text) and layout shifts while custom fonts (`LillyBelle`, `Poppins`, `Niconne`) and large hero/background imagery load.
+     - Gives clear visual progress feedback (`12%` → `100%`) using Foodily's palette (`#beb996` sage backdrop, white logo, `#de9190` blush-to-`#91ad41` leaf pill bar) while `HomePage` mounts and preloads behind it.
+   - **Lifecycle**: Advances incrementally on an interval, waits for `window` `load`, `document.fonts.ready`, and a `650ms` minimum display (capped at `1800ms` so it never hangs), hits `100%`, fades out over `500ms`, and unmounts.
+
+6. **Accessibility (`prefers-reduced-motion`)**:
    - `@media (prefers-reduced-motion: reduce)` disables all looping ambient and entrance animations (`animation: none !important`), and `HeroSlider` disables automatic slide rotation when reduced motion is preferred.
 
 ---
