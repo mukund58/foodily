@@ -1,0 +1,6 @@
+{
+  "name": "Foodily",
+  "description": "Fresh cold-pressed fruit juices, handcrafted smoothies, milkshakes, and seasonal beverages.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
