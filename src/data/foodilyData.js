@@ -1,17 +1,50 @@
-export const HERO_SLIDE = {
-  bgColor: '#beb996',
-  titleLine1: 'Healthy',
-  titleLine2: 'Smoothie',
-  description:
-    'Cold-blended green kiwi, crisp orchard apples, fresh ginger root, and garden mint crafted daily for effortless vitality.',
-  ctaLabel: 'Buy Now',
-  mainImage: '/src/assets/images/main-slider/content-image-1.png',
-  mainAlt: 'Two mason jars of green kiwi smoothie garnished with fresh raspberries, mint, green apple, and ginger',
-  iconOne: '/src/assets/images/main-slider/icon-1.png',
-  iconTwo: '/src/assets/images/main-slider/icon-2.png',
-  iconThree: '/src/assets/images/main-slider/icon-3.png',
-  iconsStrip: '/src/assets/images/main-slider/icons.png',
-};
+export const HERO_SLIDES = [
+  {
+    id: 'slide-green-kiwi',
+    bgColor: '#beb996',
+    titleLine1: 'Healthy',
+    titleLine2: 'Smoothie',
+    description:
+      'Cold-blended green kiwi, crisp orchard apples, fresh ginger root, and garden mint crafted daily for effortless vitality.',
+    ctaLabel: 'Buy Now',
+    mainImage: '/src/assets/images/main-slider/content-image-1.png',
+    mainAlt: 'Two mason jars of green kiwi smoothie garnished with fresh raspberries, mint, green apple, and ginger',
+    iconOne: '/src/assets/images/main-slider/icon-1.png',
+    iconTwo: '/src/assets/images/main-slider/icon-2.png',
+    iconThree: '/src/assets/images/main-slider/icon-3.png',
+    iconsStrip: '/src/assets/images/main-slider/icons.png',
+  },
+  {
+    id: 'slide-mango-citrus',
+    bgColor: '#beb996',
+    titleLine1: 'Healthy',
+    titleLine2: 'Smoothie',
+    description:
+      'Sunlit Alphonso mango whipped with fresh Valencia orange, golden turmeric, and silky organic coconut cream.',
+    ctaLabel: 'Buy Now',
+    mainImage: '/src/assets/images/main-slider/content-image-2.png',
+    mainAlt: 'Golden mango and citrus smoothie jars served with tropical fruit slices',
+    iconOne: '/src/assets/images/main-slider/icon-1.png',
+    iconTwo: '/src/assets/images/main-slider/icon-6.png',
+    iconThree: '/src/assets/images/main-slider/icon-3.png',
+    iconsStrip: '/src/assets/images/main-slider/icons.png',
+  },
+  {
+    id: 'slide-berry-lavender',
+    bgColor: '#a79bac',
+    titleLine1: 'Healthy',
+    titleLine2: 'Smoothie',
+    description:
+      'Wild blackberries, orchard blueberries, ripe bananas, and antioxidant acai blended to a velvety morning pour.',
+    ctaLabel: 'Buy Now',
+    mainImage: '/src/assets/images/main-slider/content-image-3.png',
+    mainAlt: 'Wild berry lavender smoothie in chilled glass jars with fresh blackberries',
+    iconOne: '/src/assets/images/main-slider/icon-1.png',
+    iconTwo: '/src/assets/images/main-slider/icon-7.png',
+    iconThree: '/src/assets/images/main-slider/icon-3.png',
+    iconsStrip: '/src/assets/images/main-slider/icons.png',
+  },
+];
 
 export const BEVERAGE_CATEGORIES = [
   { id: 'milkshake', title: 'Milkshake', count: 3, image: '/src/assets/images/resource/beverage-1.jpg' },

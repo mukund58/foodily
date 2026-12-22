@@ -47,7 +47,7 @@ src/
 │   │   ├── Header.jsx                 # Transparent top header, scroll sticky header, `#` dropdowns & mobile drawer
 │   │   └── Footer.jsx                 # Dark `#050505` footer with torn top edge, `#` links & newsletter form
 │   └── home/                          # 9-section Home One composition
-│       ├── HeroSlider.jsx             # `.banner-section` Healthy Smoothie hero
+│       ├── HeroSlider.jsx             # 3-slide `.banner-section` carousel
 │       ├── JuiceShowcaseSection.jsx   # `.juice-section` with "yummy" watermark & cold-pressed trio
 │       ├── BeverageGridSection.jsx    # `.beverage-section` 4×2 category grid
 │       ├── DealBannerSection.jsx      # `.deal-section` parallax promo disc & deal signup
@@ -123,12 +123,14 @@ Instead of bringing in heavy legacy dependencies from the original template (`Bo
 
 All animations are defined in `src/index.css` and orchestrated through React state/CSS triggers:
 
-1. **Hero Banner Choreographed Entrance (`HeroSlider.tsx`)**:
-   - Displays the single Healthy Smoothie hero composition (`content-image-1.png` on `#beb996`) with staggered CSS entrance animations on mount:
+1. **Hero Slide Choreographed Entrance (`HeroSlider.jsx`)**:
+   - **Re-trigger mechanism**: The active slide container uses `key={slide.id}`. Whenever `activeIndex` changes (via autoplay every `6.5s`, `01/02/03` indicators, or Prev/Next buttons), React remounts the keyed slide wrapper so every CSS entrance animation plays cleanly from frame 0.
+   - **Staggered sequence**:
      - `heroSlideFromRight` (`0.9s`, `0ms` delay): Slides the top-right blurred leaf (`icon-layer-one`) from `translateX(180px)` to `0` while fading in.
-     - `heroSlideFromLeft` (`0.9s`, `350ms` delay): Slides the bottom-left strawberry prop (`icon-layer-two`, visible at `2xl+`) from `translateX(-180px)` to `0`.
+     - `heroSlideFromLeft` (`0.9s`, `350ms` delay): Slides the bottom-left fruit prop (`icon-layer-two`, visible at `2xl+`) from `translateX(-180px)` to `0`.
      - `heroUnfoldY` (`scaleY(0)` → `scaleY(1)` with `transform-origin: top`): Unfolds the headline (`300ms` delay), description (`550ms` delay), `Buy Now` button (`800ms` delay), and fruit icon strip (`1050ms` delay) sequentially top-to-bottom.
      - `heroFadeScale` (`250ms` delay): Settles the hero smoothie mason jars cleanly above the dry-brush bottom transition (`main-slider/pattern-1.png`).
+   - Autoplay pauses on pointer hover (`onMouseEnter` / `onMouseLeave`).
 
 2. **Continuous Ambient Botanical Motion**:
    - `leafSway` (`4.8s ease-in-out infinite`, anchored at `transform-origin: 96% -4%`): Gently pivots and drifts the top-right hero leaf.
