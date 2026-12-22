@@ -1,179 +1,294 @@
-# Foodily — Home One (React + JavaScript)
+# Foodily — Home One
 
-A React + JavaScript implementation of the **Foodily Home One** landing page, built by studying the DOM and CSS structure of `foodily.vercel.app/index.html` and migrating its authentic visual assets into `src/assets/`.
+<p align="center">
+  <img src="https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge&logo=react&logoColor=20232A" alt="React 19" />
+  <img src="https://img.shields.io/badge/JavaScript-ES_Modules-F7DF1E?style=for-the-badge&logo=javascript&logoColor=000000" alt="JavaScript ES Modules" />
+  <img src="https://img.shields.io/badge/Vite-8-646CFF?style=for-the-badge&logo=vite&logoColor=ffffff" alt="Vite 8" />
+  <img src="https://img.shields.io/badge/Tailwind_CSS-v4-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=ffffff" alt="Tailwind CSS v4" />
+</p>
+<p align="center">
+  <img src="https://img.shields.io/badge/Icons-Lucide-F67373?style=flat-square&logo=lucide&logoColor=ffffff" alt="Lucide icons" />
+  <img src="https://img.shields.io/badge/Project-Landing_Page-9CA473?style=flat-square" alt="Landing page project" />
+</p>
 
-All navigation buttons and dropdown menus (`Home`, `About`, `Menu`, `Gallery`, `Blog`, `Contact`) are preserved in the header and footer using non-redirecting `#` links, keeping the UI minimal on Home One without cart state or popup modals.
 
----
-
-## 1. Resource Migration into `src/assets/`
-
-All authentic Foodily images, fonts, patterns, and UI sprite assets were consolidated inside `src/assets/` (and served in both dev and production builds via Vite's `copy-unbundled-src-assets` plugin in `vite.config.ts`):
-
-- **`src/assets/images/`** (Foodily assets from `assets/images/`):
-  - `logo.png`, `logo-small.png`, `logo-2.png` — Light, compact sticky, and dark mobile brand logos.
-  - `main-slider/` — 3-slide hero imagery (`content-image-1.png`..`3.png`), directional botanical props (`icon-1.png`, `icon-2.png`, `icon-3.png`, `icon-6.png`, `icon-7.png`), fruit strip (`icons.png`), and bottom brush edge (`pattern-1.png`).
-  - `background/` — Section wave & botanical patterns (`1.png`, `2.jpg`, `pattern-1.png`, `pattern-2.png`, `pattern-4.png`, `pattern-5.png`, `pattern-6.png`).
-  - `icons/` — Detox & testimonial floating botanicals (`icon-1.png`..`icon-4.png`) and concentric ring guide (`circles.png`).
-  - `resource/` — Juice bottles (`juice.png`, `juice-glass.png`), 8 beverage cards (`beverage-1.jpg`..`8.jpg`), deal glass sketch (`deal.png`), detox recipe icons & bottle (`recipe-1.png`..`4.png`, `recipe.png`), upcoming seasonal pour (`image-1.jpg`), testimonial avatar (`author-1.jpg`), blog thumbnails (`news-1.jpg`..`3.jpg`), and footer botanicals (`footer-pattern-1.png`, `footer-pattern-2.png`).
-  - `gallery/` — 5-column gallery strip photography (`1.jpg`..`5.jpg`).
-- **`src/assets/fonts/`** (2 font files):
-  - `LillyBelle.woff` & `LillyBelle.ttf` — Exact brush display typeface used in the hero `<h1>` and giant `"yummy"` section watermarks.
-- **`src/assets/media/`** (7 UI sprite/texture PNGs):
-  - `btn-icon.png` & `btn-icon-1.png` — Circular leaf/arrow sprite icons inside `.foodily-btn-one` and `.foodily-btn-two`.
-  - `separate.png` & `menu-separater.png` — Botanical section & menu dividers.
-  - `pattern-3.png` — Vertical torn-paper edge used between the 50/50 columns in `UpcomingBeverageSection`.
-  - `waves-shape.png` & `cross-out.png` — Decorative wave texture and custom close cursor for the info sidebar backdrop.
+A React 19 and JavaScript implementation of the **Foodily Home One** landing page. 
 
 ---
 
-## 2. Project Structure & Component Architecture
+## 1. Asset Organization
 
-Derived directly from the 9-section DOM structure inside `foodily.vercel.app/index.html`:
+Foodily images, fonts, patterns, and UI sprite assets are stored under `src/assets/`.
+
+### `src/assets/images/`
+
+- **Root images:** `logo.png`, `logo-small.png`, and `logo-2.png` — brand logo variations.
+- **`main-slider/`:** Hero slide images, decorative botanical illustrations, fruit strip, and the hero section's bottom brush-edge image.
+- **`background/`:** Background photographs and decorative section patterns.
+- **`icons/`:** Decorative botanical illustrations and the concentric-ring graphic.
+- **`resource/`:** Juice imagery, beverage-card images, recipe illustrations, seasonal beverage image, testimonial avatar, blog thumbnails, and footer decorations.
+- **`gallery/`:** Five images used in the gallery strip.
+
+### `src/assets/fonts/`
+
+- `LillyBelle.woff`
+- `LillyBelle.ttf`
+
+These files provide the brush-style display typeface used for the hero heading and decorative section text.
+
+### `src/assets/media/`
+
+- `btn-icon.png` and `btn-icon-1.png` — button sprite icons.
+- `separate.png` and `menu-separater.png` — decorative section and menu dividers.
+- `pattern-3.png` — torn-paper divider used in the upcoming beverage section.
+- `waves-shape.png` and `cross-out.png` — decorative textures used by the interface.
+
+The project uses the Vite asset-copying configuration in `vite.config.ts` to make the required source assets available in the production output.
+
+---
+
+## 2. Project Structure
+
+The application is divided into common UI components, layout components, page sections, and data/utilities.
 
 ```text
 src/
-├── assets/                            # Single consolidated asset folder (images/, fonts/, media/)
+├── assets/
+│   ├── fonts/
+│   ├── images/
+│   └── media/
 ├── data/
-│   └── foodilyData.js                 # Home One content: hero slide, 8 beverages, detox recipe, testimonials, blog, gallery
+│   └── foodilyData.js
 ├── utils/
-│   ├── catalog.js                     # Email validation and index-wrap helpers
-│   └── catalog.test.js                # Node test suite for catalog utilities
+│   ├── catalog.js
+│   └── catalog.test.js
 ├── components/
 │   ├── common/
-│   │   ├── LoadingScreen.jsx          # Sage/blush themed preloader overlay with progress bar
-│   │   ├── PillButton.jsx             # Foodily pill CTA buttons with circular sprite icons
-│   │   └── SectionTitle.jsx           # Script subtitle + bold heading + botanical `.sec-separate` divider
+│   │   ├── LoadingScreen.jsx
+│   │   ├── PillButton.jsx
+│   │   └── SectionTitle.jsx
 │   ├── layout/
-│   │   ├── Header.jsx                 # Transparent top header, scroll sticky header, `#` dropdowns & mobile drawer
-│   │   └── Footer.jsx                 # Dark `#050505` footer with torn top edge, `#` links & newsletter form
-│   └── home/                          # 9-section Home One composition
-│       ├── HeroSlider.jsx             # 3-slide `.banner-section` carousel
-│       ├── JuiceShowcaseSection.jsx   # `.juice-section` with "yummy" watermark & cold-pressed trio
-│       ├── BeverageGridSection.jsx    # `.beverage-section` 4×2 category grid
-│       ├── DealBannerSection.jsx      # `.deal-section` parallax promo disc & deal signup
-│       ├── DetoxRecipeSection.jsx     # `.recipe-section` 4-ingredient detox layout
-│       ├── UpcomingBeverageSection.jsx# `.fluid-section-one` 50/50 split with vertical torn divider
-│       ├── TestimonialSection.jsx     # `.testimonial-section` customer quote carousel
-│       ├── BlogSection.jsx            # `.news-section` 3-column blog & recipe cards
-│       └── GalleryStripSection.jsx    # `.gallery-section` single-row photo strip
+│   │   ├── Header.jsx
+│   │   └── Footer.jsx
+│   └── home/
+│       ├── HeroSlider.jsx
+│       ├── JuiceShowcaseSection.jsx
+│       ├── BeverageGridSection.jsx
+│       ├── DealBannerSection.jsx
+│       ├── DetoxRecipeSection.jsx
+│       ├── UpcomingBeverageSection.jsx
+│       ├── TestimonialSection.jsx
+│       ├── BlogSection.jsx
+│       └── GalleryStripSection.jsx
 ├── pages/
-│   └── HomePage.jsx                   # Home One page composing the 9 sections
-├── App.jsx                            # Minimal Home One shell (Header, HomePage, Footer)
-├── main.jsx                           # React 19 entry point
-└── index.css                          # Tailwind v4 `@theme` tokens, custom CSS utilities & keyframes
+│   └── HomePage.jsx
+├── App.jsx
+├── main.jsx
+└── index.css
 ```
 
-### Navigation & Button Behavior
-- All top-level and dropdown links in `Header.tsx` (`Home`, `About`, `Menu`, `Gallery`, `Blog`, `Contact`) and `Footer.tsx` retain their full menu structure with `href="#"` and `e.preventDefault()`.
-- Action buttons (`Buy Now`, `View All Products`, `All Product`, Search, Menu, Share) are kept as static UI buttons without opening popup windows or cart drawers.
+### Component responsibilities
+
+| Component | Responsibility |
+|---|---|
+| `LoadingScreen.jsx` | Displays the themed loading screen and progress bar. |
+| `PillButton.jsx` | Reusable Foodily-style CTA button with a circular sprite icon. |
+| `SectionTitle.jsx` | Renders section subtitles, headings, and decorative dividers. |
+| `Header.jsx` | Renders the main navigation, sticky header, dropdowns, and mobile navigation. |
+| `Footer.jsx` | Renders the footer, navigation links, and newsletter form. |
+| `HeroSlider.jsx` | Displays the three-slide hero carousel. |
+| `JuiceShowcaseSection.jsx` | Presents the juice showcase and cold-pressed beverage content. |
+| `BeverageGridSection.jsx` | Displays the beverage category grid. |
+| `DealBannerSection.jsx` | Displays the promotional banner and deal signup area. |
+| `DetoxRecipeSection.jsx` | Presents the detox recipe and its ingredients. |
+| `UpcomingBeverageSection.jsx` | Displays the upcoming beverage section in a split layout. |
+| `TestimonialSection.jsx` | Displays customer testimonials. |
+| `BlogSection.jsx` | Displays blog and recipe cards. |
+| `GalleryStripSection.jsx` | Displays the gallery image strip. |
+| `HomePage.jsx` | Composes the nine home-page sections. |
+| `foodilyData.js` | Stores content used by the home-page sections. |
+| `catalog.js` | Contains catalog-related helper functions, including email validation and index wrapping. |
+| `catalog.test.js` | Tests the catalog utility functions. |
+
+### Navigation and button behavior
+
+- Header and footer navigation items retain the original menu structure.
+- Navigation links currently use `href="#"` and prevent the browser's default navigation behavior.
+- CTA and other action buttons should be treated as presentation-only unless a corresponding action is implemented in the component.
 
 ---
 
-## 3. Design System & Visual Structure
+## 3. Design System
 
-The visual design reproduces `foodily.vercel.app`'s warm botanical palette, organic torn-paper transitions, and layered typography:
+### Color palette badges
 
-- **Color Tokens** (defined via Tailwind CSS v4 `@theme` in `src/index.css`):
-  - **Sage Olive (`--color-sage`)**: `#beb996` — Hero Slide 1 & 2 background, deal circle base, beverage card hover backdrop, footer heading underlines.
-  - **Deep Sage (`--color-sage-deep`)**: `#9ca473` — Accent icon fill inside deal subscription button.
-  - **Lavender Plum (`--color-lavender`)**: `#a79bac` — Hero Slide 3 (`style-two`) alternate backdrop.
-  - **Blush Rose (`--color-blush`)**: `#de9190` — Primary pill CTA (`foodily-btn-one`), outline button borders, heading highlights, active state badges.
-  - **Leaf Green (`--color-leaf` / `--color-leaf-bright`)**: `#91ad41` / `#96bc5b` — Primary button hover state and blog category tags.
-  - **Warm Cream (`--color-cream`)**: `#f7eee2` — Split `UpcomingBeverageSection` background.
-  - **Charcoal Ink (`--color-ink` / `--color-charcoal`)**: `#27272f` (headings/body) & `#050505` (footer background).
-  - **Muted Copy (`--color-muted`)**: `#5e5e5e` — Paragraphs and secondary captions.
+The badges below provide a quick visual reference for the project's theme colors.
 
-- **Organic Edges & Layering**:
-  - **Hero Bottom Edge**: `main-slider/pattern-1.png` dry-brush white transition overlaps the bottom of the sage/lavender banner.
-  - **Deal Section Top/Bottom**: `background/pattern-1.png` and `background/pattern-2.png` frame the parallax `background/2.jpg` photo.
-  - **Upcoming Beverage Split**: `fluid-torn-divider` repeats `assets/media/pattern-3.png` vertically at `left: 100%` of the cream column to bridge into the outdoor beverage photo.
-  - **Footer Top Edge**: `background/pattern-6.png` creates a ragged dark cutout into the `#050505` footer.
+<p align="left">
+  <img src="https://img.shields.io/badge/Sage%20Olive-%23beb996?style=for-the-badge&labelColor=333333" alt="Sage Olive #beb996" />
+  <img src="https://img.shields.io/badge/Deep%20Sage-%239ca473?style=for-the-badge&labelColor=333333" alt="Deep Sage #9ca473" />
+  <img src="https://img.shields.io/badge/Lavender%20Plum-%23a79bac?style=for-the-badge&labelColor=333333" alt="Lavender Plum #a79bac" />
+  <img src="https://img.shields.io/badge/Blush%20Rose-%23de9190?style=for-the-badge&labelColor=333333" alt="Blush Rose #de9190" />
+  <img src="https://img.shields.io/badge/Leaf%20Green-%2391ad41?style=for-the-badge&labelColor=333333" alt="Leaf Green #91ad41" />
+  <img src="https://img.shields.io/badge/Bright%20Leaf-%2396bc5b?style=for-the-badge&labelColor=333333" alt="Bright Leaf #96bc5b" />
+  <img src="https://img.shields.io/badge/Warm%20Cream-%23f7eee2?style=for-the-badge&labelColor=333333" alt="Warm Cream #f7eee2" />
+  <img src="https://img.shields.io/badge/Charcoal%20Ink-%2327272f?style=for-the-badge&labelColor=333333" alt="Charcoal Ink #27272f" />
+  <img src="https://img.shields.io/badge/Muted%20Copy-%235e5e5e?style=for-the-badge&labelColor=333333" alt="Muted Copy #5e5e5e" />
+</p>
 
----
+The interface uses a warm botanical color palette, organic section transitions, and layered typography.
 
-## 4. Typography & Fonts
+### Color palette
 
-Loaded via local `@font-face` (`LillyBelle`) and Google Fonts (`Poppins`, `Niconne`, `Tangerine`) in `index.html` and `src/index.css`:
+| Token | Hex value | Usage |
+|---|---|---|
+| `--color-sage` | `#beb996` | Hero backgrounds, deal section, and beverage-card hover background. |
+| `--color-sage-deep` | `#9ca473` | Accent details in the deal section. |
+| `--color-lavender` | `#a79bac` | Alternate hero-slide background. |
+| `--color-blush` | `#de9190` | Primary CTA buttons, borders, and heading accents. |
+| `--color-leaf` | `#91ad41` | Button hover state and blog category accents. |
+| `--color-leaf-bright` | `#96bc5b` | Brighter green accent. |
+| `--color-cream` | `#f7eee2` | Upcoming beverage section background. |
+| `--color-ink` | `#27272f` | Headings and body text. |
+| `--color-charcoal` | `#050505` | Footer background. |
+| `--color-muted` | `#5e5e5e` | Paragraphs and secondary text. |
 
-| Role | Font Family | Implementation | Usage |
-| :--- | :--- | :--- | :--- |
-| **Body & Headings** | `Poppins` | `"Poppins", sans-serif` (weights 300–800) | Navigation, section headings (`h2`–`h6`), body copy, buttons |
-| **Script Subtitles** | `Niconne` | `"Niconne", Georgia, cursive` (`.font-script`) | Section eyebrows (*Drink for Health*, *Best for You*, *Testimonial*, *News & Recipe*) |
-| **Display Brush** | `LillyBelle` | `@font-face` `./assets/fonts/LillyBelle.woff` + `.ttf` (`.font-brush`) | Hero `<h1>` (*Healthy Smoothie*, `112px` on desktop) and giant `#fafafa` *"yummy"* section watermarks |
-| **Menu / Script Accents** | `Tangerine` | `"Tangerine", Georgia, cursive` (`.font-tangerine`) | Decorative script accents |
+These tokens are defined in `src/index.css` using Tailwind CSS v4's `@theme` configuration.
 
----
+### Organic edges and decorative layers
 
-## 5. Libraries & Technical Approach
-
-| Package / Capability | Role in Project |
-| :--- | :--- |
-| **React 19 (`react`, `react-dom`)** | Component UI and local state (mobile menu, newsletter/deal validation, testimonial switcher) |
-| **JavaScript (ES Modules + JSX)** | Clean `.js` / `.jsx` components and data modules |
-| **Vite 8 (`vite`, `@vitejs/plugin-react`)** | Fast dev server, production bundling, and copying `src/assets/` into `dist/src/assets/` |
-| **Tailwind CSS v4 (`@tailwindcss/vite`, `tailwindcss`)** | Utility-first layout, responsive grids, and `@theme` design tokens |
-| **Lucide React (`lucide-react`)** | Crisp UI icons (search, chevrons, close, mail, phone) |
-| **Node Built-in Test Runner** | Runs unit tests in `src/utils/catalog.test.js` |
-
-Instead of bringing in heavy legacy dependencies from the original template (`Bootstrap`, `Swiper.js`, `WOW.js`, `Fancybox`), every interactive pattern (3-slide hero carousel, testimonial carousel, lightbox modal, sticky scroll header, slide-over info sidebar, and top-down search curtain) is implemented cleanly in React + pure CSS keyframes.
+- **Hero section:** `main-slider/pattern-1.png` creates the brush-style transition at the bottom of the hero.
+- **Deal section:** Background patterns frame the promotional background image.
+- **Upcoming beverage section:** `media/pattern-3.png` creates the torn-paper divider between the two columns.
+- **Footer:** `background/pattern-6.png` creates the decorative top edge of the footer.
 
 ---
 
-## 6. Logic of the Animations
+## 4. Typography
 
-All animations are defined in `src/index.css` and orchestrated through React state/CSS triggers:
+The project combines local font files with Google Fonts.
 
-1. **Hero Slide Choreographed Entrance (`HeroSlider.jsx`)**:
-   - **Re-trigger mechanism**: The active slide container uses `key={slide.id}`. Whenever `activeIndex` changes (via autoplay every `6.5s`, `01/02/03` indicators, or Prev/Next buttons), React remounts the keyed slide wrapper so every CSS entrance animation plays cleanly from frame 0.
-   - **Staggered sequence**:
-     - `heroSlideFromRight` (`0.9s`, `0ms` delay): Slides the top-right blurred leaf (`icon-layer-one`) from `translateX(180px)` to `0` while fading in.
-     - `heroSlideFromLeft` (`0.9s`, `350ms` delay): Slides the bottom-left fruit prop (`icon-layer-two`, visible at `2xl+`) from `translateX(-180px)` to `0`.
-     - `heroUnfoldY` (`scaleY(0)` → `scaleY(1)` with `transform-origin: top`): Unfolds the headline (`300ms` delay), description (`550ms` delay), `Buy Now` button (`800ms` delay), and fruit icon strip (`1050ms` delay) sequentially top-to-bottom.
-     - `heroFadeScale` (`250ms` delay): Settles the hero smoothie mason jars cleanly above the dry-brush bottom transition (`main-slider/pattern-1.png`).
-   - Autoplay pauses on pointer hover (`onMouseEnter` / `onMouseLeave`).
+| Role | Font | Usage |
+|---|---|---|
+| Body and headings | Poppins | Navigation, headings, body text, and buttons. |
+| Script subtitles | Niconne | Decorative section subtitles. |
+| Brush display | LillyBelle | Hero heading and large decorative text. |
+| Script accents | Tangerine | Additional decorative typography. |
 
-2. **Continuous Ambient Botanical Motion**:
-   - `leafSway` (`4.8s ease-in-out infinite`, anchored at `transform-origin: 96% -4%`): Gently pivots and drifts the top-right hero leaf.
-   - `floatUpDown` (`5.2s ease-in-out infinite`): Vertical `22px` drift on the right-edge `juice-glass.png` in `JuiceShowcaseSection`.
-   - `mintFloat` (`4.6s ease-in-out infinite`): Combines vertical `-10px` float with subtle `+5deg` rotation around `--mint-rot` on floating citrus/leaf props in `DetoxRecipeSection` and `TestimonialSection`.
-
-3. **Card & Overlay Hover Micro-Interactions**:
-   - **Beverage Cards (`.beverage-card-img`)**: Image sits over `#beb996` background; hovering scales (`1.06`), rotates (`2deg`), and fades opacity to `0.72` over `0.5s ease`.
-   - **Blog Curtain Reveal (`.news-overlay-curtain`)**: Uses `transform: scaleX(0)` with `transform-origin: left center`; hovering transitions to `scaleX(1)` with `transform-origin: right center` (`0.4s ease`), creating a sweeping curtain wipe across the photo.
-   - **Pill Buttons (`.foodily-btn-one` / `.foodily-btn-two`)**: Smoothly swap background (`#de9190` → `#91ad41` or outline → solid) while the circular sprite icon rotates `12deg` and scales `1.04`.
-
-4. **Header & Sticky Bar**:
-   - **Sticky Header**: `window.scrollY > 90` mounts the fixed header with `fadeInDown` (`animate-sticky-in`, `0.45s cubic-bezier(0.16, 1, 0.3, 1)`).
-
-5. **Loading Screen & Progress Bar (`LoadingScreen.jsx`)**:
-   - **Why a loading bar shows**:
-     - Prevents **FOUT** (Flash of Unstyled Text) and layout shifts while custom fonts (`LillyBelle`, `Poppins`, `Niconne`) and large hero/background imagery load.
-     - Gives clear visual progress feedback (`12%` → `100%`) using Foodily's palette (`#beb996` sage backdrop, white logo, `#de9190` blush-to-`#91ad41` leaf pill bar) while `HomePage` mounts and preloads behind it.
-   - **Lifecycle**: Advances incrementally on an interval, waits for `window` `load`, `document.fonts.ready`, and a `650ms` minimum display (capped at `1800ms` so it never hangs), hits `100%`, invokes `onFinish` (`ready = true` in `App.jsx` so `HeroSlider` starts its entrance animations and slide timer right as the curtain lifts), fades out over `500ms`, and unmounts.
-
-6. **Accessibility (`prefers-reduced-motion`)**:
-   - `@media (prefers-reduced-motion: reduce)` disables all looping ambient and entrance animations (`animation: none !important`), and `HeroSlider` disables automatic slide rotation when reduced motion is preferred.
+`LillyBelle` is loaded locally through `@font-face`. Poppins, Niconne, and Tangerine are loaded through the font configuration in the application.
 
 ---
 
-## 7. Running, Building & Testing
+## 5. Libraries and Technical Approach
 
-**Prerequisites:** Node.js (v18+)
+| Technology | Purpose |
+|---|---|
+| React 19 | Component-based UI and local component state. |
+| JavaScript (ES modules and JSX) | Application logic and component implementation. |
+| Vite 8 | Development server and production build tooling. |
+| Tailwind CSS v4 | Utility-first styling and theme tokens. |
+| Lucide React | Interface icons. |
+| Node.js test runner | Runs the unit tests for catalog utilities. |
 
-1. Install dependencies:
-   ```bash
-   npm install
-   ```
-2. Start the development server (port `3000`):
-   ```bash
-   npm run dev
-   ```
-3. Build for production (`dist/`):
-   ```bash
-   npm run build
-   ```
-4. Run catalog unit tests:
-   ```bash
-   npm test
-   ```
+The project avoids relying on the original template's larger legacy dependencies, such as Bootstrap, Swiper.js, WOW.js, and Fancybox. UI behavior and animations are implemented with React and CSS where required.
+
+---
+
+## 6. Animations and UI Behavior
+
+Animations are primarily defined in `src/index.css` and triggered by component state or CSS.
+
+### 6.1 Hero slider
+
+The hero section contains three slides.
+
+- The active slide is rendered using a keyed wrapper (`key={slide.id}`), allowing its entrance animation to run again when the active slide changes.
+- The active slide can change through the carousel controls and, when enabled, automatic rotation.
+- The slide entrance uses staggered animations for decorative images, the heading, description, CTA, and fruit illustration.
+- Automatic rotation pauses while the pointer is over the slider.
+
+### 6.2 Ambient decorative motion
+
+CSS keyframes add subtle movement to selected decorative images:
+
+- `leafSway` gently rotates the hero leaf.
+- `floatUpDown` moves the juice-glass illustration vertically.
+- `mintFloat` adds a small floating and rotating effect to selected botanical decorations.
+
+### 6.3 Hover interactions
+
+- **Beverage cards:** The image scales and rotates slightly on hover.
+- **Blog cards:** A curtain-style overlay animates across the image.
+- **Pill buttons:** Background colors transition on hover, while the circular sprite icon rotates and scales slightly.
+
+### 6.4 Sticky header
+
+The sticky header is shown after the page is scrolled beyond the configured scroll threshold. It uses a downward fade-in animation.
+
+### 6.5 Loading screen
+
+The loading screen displays a themed progress bar while the application prepares its main content.
+
+The loading lifecycle coordinates the progress indicator with page loading and font readiness, applies a minimum display duration, and then fades out before being removed.
+
+### 6.6 Reduced-motion support
+
+The stylesheet includes a `prefers-reduced-motion: reduce` media query to disable decorative and entrance animations for users who prefer reduced motion. Automatic hero rotation is also disabled when reduced motion is requested.
+
+---
+
+## 7. Installation and Usage
+
+### Prerequisites
+
+- Node.js 18 or later
+- npm
+
+### 1. Clone the repository
+
+```bash
+git clone <repository-url>
+cd <project-directory>
+```
+
+Replace the placeholders with your repository URL and project directory.
+
+### 2. Install dependencies
+
+```bash
+npm install
+```
+
+### 3. Start the development server
+
+```bash
+npm run dev
+```
+
+The development server is configured to use port `3000` if that is the port specified in the Vite configuration.
+
+### 4. Create a production build
+
+```bash
+npm run build
+```
+
+The production output is generated in the `dist/` directory.
+
+### 5. Run unit tests
+
+```bash
+npm test
+```
+
+This runs the catalog utility tests using Node.js's built-in test runner.
+
+---
+
+## 8. Project Notes
+
+- The project focuses on recreating the Foodily Home One landing-page experience.
+- Page content is separated from presentation components where practical.
+- Images, fonts, and decorative assets are stored locally in `src/assets/`.
+- Navigation links are placeholders and do not currently lead to separate pages.
+- Confirm that the package scripts, Vite configuration, asset paths, and described interactions match the current source code before publishing this README.
