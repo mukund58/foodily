@@ -1,20 +1,10 @@
-import React from 'react';
-
-interface PillButtonProps {
-  label: string;
-  href?: string;
-  variant?: 'style-one' | 'style-two' | 'sand';
-  type?: 'button' | 'submit';
-  className?: string;
-}
-
-export const PillButton: React.FC<PillButtonProps> = ({
+export function PillButton({
   label,
   href,
   variant = 'style-two',
   type = 'button',
   className = '',
-}) => {
+}) {
   const variantClass = {
     'style-one': 'foodily-btn-one shadow-[0_8px_22px_rgba(0,0,0,0.08)]',
     'style-two': 'foodily-btn-two',
@@ -50,4 +40,5 @@ export const PillButton: React.FC<PillButtonProps> = ({
       {inner}
     </button>
   );
-};
+}
+

@@ -1,15 +1,12 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { Send } from 'lucide-react';
 import { isValidEmail } from '../../utils/catalog';
 
-export const DealBannerSection: React.FC = () => {
+export function DealBannerSection() {
   const [dealEmail, setDealEmail] = useState('');
-  const [dealStatus, setDealStatus] = useState<{
-    type: 'idle' | 'error' | 'ok';
-    message: string;
-  }>({ type: 'idle', message: '' });
+  const [dealStatus, setDealStatus] = useState({ type: 'idle', message: '' });
 
-  const handleDealSubmit = (e: React.FormEvent) => {
+  const handleDealSubmit = (e) => {
     e.preventDefault();
     if (!isValidEmail(dealEmail)) {
       setDealStatus({ type: 'error', message: 'Please enter a valid email address.' });
@@ -84,4 +81,5 @@ export const DealBannerSection: React.FC = () => {
       </div>
     </section>
   );
-};
+}
+

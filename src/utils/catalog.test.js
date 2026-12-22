@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { isValidEmail, wrapIndex } from './catalog';
+import { isValidEmail, wrapIndex } from './catalog.js';
 
 test('isValidEmail validates realistic email formats', () => {
   assert.equal(isValidEmail('hello@foodily.com'), true);
@@ -16,3 +16,4 @@ test('wrapIndex cycles forward and backward cleanly', () => {
   assert.equal(wrapIndex(1, 1, 3), 2);
   assert.equal(wrapIndex(0, 1, 0), 0);
 });
+

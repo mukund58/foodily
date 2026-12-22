@@ -1,13 +1,7 @@
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { ChevronDown, ChevronUp, Menu, Search, X } from 'lucide-react';
 
-interface NavItem {
-  label: string;
-  href: string;
-  children?: string[];
-}
-
-const NAV_ITEMS: NavItem[] = [
+const NAV_ITEMS = [
   { label: 'Home', href: '#', children: ['Home One', 'Home Two', 'Home Three', 'Home Four'] },
   { label: 'About', href: '#', children: ['About', 'Team', 'Restaurant'] },
   { label: 'Menu', href: '#', children: ['Menu', 'Milk Shake', 'Frappe', 'Boba Tea', 'Slushy'] },
@@ -16,56 +10,58 @@ const NAV_ITEMS: NavItem[] = [
   { label: 'Contact', href: '#' },
 ];
 
-const preventNav = (e: React.MouseEvent<HTMLAnchorElement>) => {
+const preventNav = (e) => {
   e.preventDefault();
 };
 
-const DesktopNav: React.FC<{ sticky?: boolean }> = ({ sticky = false }) => (
-  <nav aria-label={sticky ? 'Sticky Navigation' : 'Primary Navigation'} className="hidden md:flex items-center gap-6 lg:gap-8">
-    {NAV_ITEMS.map((item) => (
-      <div key={item.label} className="relative group">
-        <a
-          href={item.href}
-          onClick={preventNav}
-          className={`inline-flex items-center gap-1 capitalize transition-colors whitespace-nowrap ${
-            sticky
-              ? `py-3.5 lg:py-5 text-[14.5px] lg:text-[15px] ${
-                  item.label === 'Home' ? 'text-[#de9190] font-medium' : 'text-[#444444] hover:text-[#de9190]'
-                }`
-              : `py-5 lg:py-6 text-[15px] lg:text-[15.5px] ${
-                  item.label === 'Home' ? 'text-white font-medium' : 'text-white/95 hover:text-[#de9190]'
-                }`
-          }`}
-        >
-          <span>{item.label}</span>
-        </a>
+function DesktopNav({ sticky = false }) {
+  return (
+    <nav
+      aria-label={sticky ? 'Sticky Navigation' : 'Primary Navigation'}
+      className="hidden md:flex items-center gap-6 lg:gap-8"
+    >
+      {NAV_ITEMS.map((item) => (
+        <div key={item.label} className="relative group">
+          <a
+            href={item.href}
+            onClick={preventNav}
+            className={`inline-flex items-center gap-1 capitalize transition-colors whitespace-nowrap ${
+              sticky
+                ? `py-3.5 lg:py-5 text-[14.5px] lg:text-[15px] ${
+                    item.label === 'Home' ? 'text-[#de9190] font-medium' : 'text-[#444444] hover:text-[#de9190]'
+                  }`
+                : `py-5 lg:py-6 text-[15px] lg:text-[15.5px] ${
+                    item.label === 'Home' ? 'text-white font-medium' : 'text-white/95 hover:text-[#de9190]'
+                  }`
+            }`}
+          >
+            <span>{item.label}</span>
+          </a>
 
-        {item.children && (
-          <div className="absolute left-0 top-full pt-0 opacity-0 invisible translate-y-2 group-hover:opacity-100 group-hover:visible group-hover:translate-y-0 transition-all duration-200 z-50">
-            <ul className="w-48 bg-white rounded-md shadow-[0_14px_34px_rgba(0,0,0,0.14)] border border-neutral-100 py-2">
-              {item.children.map((sub) => (
-                <li key={sub}>
-                  <a
-                    href="#"
-                    onClick={preventNav}
-                    className="block px-5 py-2.5 text-[14px] text-[#27272f] hover:text-[#de9190] hover:bg-neutral-50 transition-colors"
-                  >
-                    {sub}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-        )}
-      </div>
-    ))}
-  </nav>
-);
+          {item.children && (
+            <div className="absolute left-0 top-full pt-0 opacity-0 invisible translate-y-2 group-hover:opacity-100 group-hover:visible group-hover:translate-y-0 transition-all duration-200 z-50">
+              <ul className="w-48 bg-white rounded-md shadow-[0_14px_34px_rgba(0,0,0,0.14)] border border-neutral-100 py-2">
+                {item.children.map((sub) => (
+                  <li key={sub}>
+                    <a
+                      href="#"
+                      onClick={preventNav}
+                      className="block px-5 py-2.5 text-[14px] text-[#27272f] hover:text-[#de9190] hover:bg-neutral-50 transition-colors"
+                    >
+                      {sub}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </div>
+      ))}
+    </nav>
+  );
+}
 
-const UtilityIcons: React.FC<{ sticky?: boolean; onOpenMobile: () => void }> = ({
-  sticky = false,
-  onOpenMobile,
-}) => {
+function UtilityIcons({ sticky = false, onOpenMobile }) {
   const hoverClass = sticky ? 'hover:bg-neutral-100' : 'hover:bg-white/15';
   const colorClass = sticky ? 'text-[#27272f]' : 'text-white';
 
@@ -97,12 +93,12 @@ const UtilityIcons: React.FC<{ sticky?: boolean; onOpenMobile: () => void }> = (
       </button>
     </div>
   );
-};
+}
 
-export const Header: React.FC = () => {
+export function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [openDropdown, setOpenDropdown] = useState<string | null>(null);
+  const [openDropdown, setOpenDropdown] = useState(null);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 90);
@@ -239,4 +235,5 @@ export const Header: React.FC = () => {
       )}
     </>
   );
-};
+}
+

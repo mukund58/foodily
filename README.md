@@ -1,6 +1,6 @@
-# Foodily — Home One (React + TypeScript)
+# Foodily — Home One (React + JavaScript)
 
-A React + TypeScript implementation of the **Foodily Home One** landing page, built by studying the DOM and CSS structure of `foodily.vercel.app/index.html` and migrating its authentic visual assets into `src/assets/`.
+A React + JavaScript implementation of the **Foodily Home One** landing page, built by studying the DOM and CSS structure of `foodily.vercel.app/index.html` and migrating its authentic visual assets into `src/assets/`.
 
 All navigation buttons and dropdown menus (`Home`, `About`, `Menu`, `Gallery`, `Blog`, `Contact`) are preserved in the header and footer using non-redirecting `#` links, keeping the UI minimal on Home One without cart state or popup modals.
 
@@ -35,31 +35,31 @@ Derived directly from the 9-section DOM structure inside `foodily.vercel.app/ind
 src/
 ├── assets/                            # Single consolidated asset folder (images/, fonts/, media/)
 ├── data/
-│   └── foodilyData.ts                 # Typed Home One content: hero slide, 8 beverages, detox recipe, testimonials, blog, gallery
+│   └── foodilyData.js                 # Home One content: hero slide, 8 beverages, detox recipe, testimonials, blog, gallery
 ├── utils/
-│   ├── catalog.ts                     # Email validation and index-wrap helpers
-│   └── catalog.test.ts                # Node test suite for catalog utilities
+│   ├── catalog.js                     # Email validation and index-wrap helpers
+│   └── catalog.test.js                # Node test suite for catalog utilities
 ├── components/
 │   ├── common/
-│   │   ├── PillButton.tsx             # Foodily pill CTA buttons with circular sprite icons
-│   │   └── SectionTitle.tsx           # Script subtitle + bold heading + botanical `.sec-separate` divider
+│   │   ├── PillButton.jsx             # Foodily pill CTA buttons with circular sprite icons
+│   │   └── SectionTitle.jsx           # Script subtitle + bold heading + botanical `.sec-separate` divider
 │   ├── layout/
-│   │   ├── Header.tsx                 # Transparent top header, scroll sticky header, `#` dropdowns & mobile drawer
-│   │   └── Footer.tsx                 # Dark `#050505` footer with torn top edge, `#` links & newsletter form
+│   │   ├── Header.jsx                 # Transparent top header, scroll sticky header, `#` dropdowns & mobile drawer
+│   │   └── Footer.jsx                 # Dark `#050505` footer with torn top edge, `#` links & newsletter form
 │   └── home/                          # 9-section Home One composition
-│       ├── HeroSlider.tsx             # `.banner-section` Healthy Smoothie hero
-│       ├── JuiceShowcaseSection.tsx   # `.juice-section` with "yummy" watermark & cold-pressed trio
-│       ├── BeverageGridSection.tsx    # `.beverage-section` 4×2 category grid
-│       ├── DealBannerSection.tsx      # `.deal-section` parallax promo disc & deal signup
-│       ├── DetoxRecipeSection.tsx     # `.recipe-section` 4-ingredient detox layout
-│       ├── UpcomingBeverageSection.tsx# `.fluid-section-one` 50/50 split with vertical torn divider
-│       ├── TestimonialSection.tsx     # `.testimonial-section` customer quote carousel
-│       ├── BlogSection.tsx            # `.news-section` 3-column blog & recipe cards
-│       └── GalleryStripSection.tsx    # `.gallery-section` single-row photo strip
+│       ├── HeroSlider.jsx             # `.banner-section` Healthy Smoothie hero
+│       ├── JuiceShowcaseSection.jsx   # `.juice-section` with "yummy" watermark & cold-pressed trio
+│       ├── BeverageGridSection.jsx    # `.beverage-section` 4×2 category grid
+│       ├── DealBannerSection.jsx      # `.deal-section` parallax promo disc & deal signup
+│       ├── DetoxRecipeSection.jsx     # `.recipe-section` 4-ingredient detox layout
+│       ├── UpcomingBeverageSection.jsx# `.fluid-section-one` 50/50 split with vertical torn divider
+│       ├── TestimonialSection.jsx     # `.testimonial-section` customer quote carousel
+│       ├── BlogSection.jsx            # `.news-section` 3-column blog & recipe cards
+│       └── GalleryStripSection.jsx    # `.gallery-section` single-row photo strip
 ├── pages/
-│   └── HomePage.tsx                   # Home One page composing the 9 sections
-├── App.tsx                            # Minimal Home One shell (Header, HomePage, Footer)
-├── main.tsx                           # React 19 entry point
+│   └── HomePage.jsx                   # Home One page composing the 9 sections
+├── App.jsx                            # Minimal Home One shell (Header, HomePage, Footer)
+├── main.jsx                           # React 19 entry point
 └── index.css                          # Tailwind v4 `@theme` tokens, custom CSS utilities & keyframes
 ```
 
@@ -108,12 +108,12 @@ Loaded via local `@font-face` (`LillyBelle`) and Google Fonts (`Poppins`, `Nicon
 
 | Package / Capability | Role in Project |
 | :--- | :--- |
-| **React 19 (`react`, `react-dom`)** | Component UI and local state (slides, active detox ingredient, testimonials, cart, modals) |
-| **TypeScript (`typescript`)** | Strict typing across data models (`foodilyData.ts`) and component props |
+| **React 19 (`react`, `react-dom`)** | Component UI and local state (mobile menu, newsletter/deal validation, testimonial switcher) |
+| **JavaScript (ES Modules + JSX)** | Clean `.js` / `.jsx` components and data modules |
 | **Vite 8 (`vite`, `@vitejs/plugin-react`)** | Fast dev server, production bundling, and copying `src/assets/` into `dist/src/assets/` |
 | **Tailwind CSS v4 (`@tailwindcss/vite`, `tailwindcss`)** | Utility-first layout, responsive grids, and `@theme` design tokens |
-| **Lucide React (`lucide-react`)** | Crisp UI icons (search, shopping bag, chevrons, close, mail, phone) |
-| **Node Built-in Test Runner + `tsx`** | Runs unit tests in `src/utils/catalog.test.ts` |
+| **Lucide React (`lucide-react`)** | Crisp UI icons (search, chevrons, close, mail, phone) |
+| **Node Built-in Test Runner** | Runs unit tests in `src/utils/catalog.test.js` |
 
 Instead of bringing in heavy legacy dependencies from the original template (`Bootstrap`, `Swiper.js`, `WOW.js`, `Fancybox`), every interactive pattern (3-slide hero carousel, testimonial carousel, lightbox modal, sticky scroll header, slide-over info sidebar, and top-down search curtain) is implemented cleanly in React + pure CSS keyframes.
 
@@ -154,21 +154,17 @@ All animations are defined in `src/index.css` and orchestrated through React sta
 
 1. Install dependencies:
    ```bash
-   npm install --legacy-peer-deps
+   npm install
    ```
 2. Start the development server (port `3000`):
    ```bash
    npm run dev
    ```
-3. Type-check with TypeScript:
-   ```bash
-   npm run lint
-   ```
-4. Build for production (`dist/`):
+3. Build for production (`dist/`):
    ```bash
    npm run build
    ```
-5. Run catalog unit tests:
+4. Run catalog unit tests:
    ```bash
-   npx tsx --test src/utils/catalog.test.ts
+   npm test
    ```

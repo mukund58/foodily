@@ -1,57 +1,4 @@
-export interface HeroSlide {
-  bgColor: string;
-  titleLine1: string;
-  titleLine2: string;
-  description: string;
-  ctaLabel: string;
-  mainImage: string;
-  mainAlt: string;
-  iconOne: string;
-  iconTwo: string;
-  iconThree: string;
-  iconsStrip: string;
-}
-
-export interface BeverageCategory {
-  id: string;
-  title: string;
-  count: number;
-  image: string;
-}
-
-export interface DetoxIngredient {
-  id: string;
-  name: string;
-  summary: string;
-  iconImage: string;
-  side: 'left' | 'right';
-}
-
-export interface Testimonial {
-  id: string;
-  name: string;
-  role: string;
-  quote: string;
-  avatar: string;
-}
-
-export interface BlogPost {
-  id: string;
-  category: string;
-  title: string;
-  date: string;
-  comments: number;
-  image: string;
-}
-
-export interface GalleryItem {
-  id: string;
-  image: string;
-  alt: string;
-  caption: string;
-}
-
-export const HERO_SLIDE: HeroSlide = {
+export const HERO_SLIDE = {
   bgColor: '#beb996',
   titleLine1: 'Healthy',
   titleLine2: 'Smoothie',
@@ -66,7 +13,7 @@ export const HERO_SLIDE: HeroSlide = {
   iconsStrip: '/src/assets/images/main-slider/icons.png',
 };
 
-export const BEVERAGE_CATEGORIES: BeverageCategory[] = [
+export const BEVERAGE_CATEGORIES = [
   { id: 'milkshake', title: 'Milkshake', count: 3, image: '/src/assets/images/resource/beverage-1.jpg' },
   { id: 'frappe', title: 'Frappe', count: 3, image: '/src/assets/images/resource/beverage-2.jpg' },
   { id: 'boba-drinks', title: 'Boba Drinks', count: 3, image: '/src/assets/images/resource/beverage-3.jpg' },
@@ -77,7 +24,7 @@ export const BEVERAGE_CATEGORIES: BeverageCategory[] = [
   { id: 'coffee', title: 'Coffee', count: 3, image: '/src/assets/images/resource/beverage-8.jpg' },
 ];
 
-export const DETOX_INGREDIENTS: DetoxIngredient[] = [
+export const DETOX_INGREDIENTS = [
   {
     id: 'cucumber',
     name: 'Cucumber',
@@ -108,7 +55,7 @@ export const DETOX_INGREDIENTS: DetoxIngredient[] = [
   },
 ];
 
-export const TESTIMONIALS: Testimonial[] = [
+export const TESTIMONIALS = [
   {
     id: 'meredith',
     name: 'Meredith Grant',
@@ -135,7 +82,7 @@ export const TESTIMONIALS: Testimonial[] = [
   },
 ];
 
-export const BLOG_POSTS: BlogPost[] = [
+export const BLOG_POSTS = [
   {
     id: 'berry-immunity-blend',
     category: 'SMOOTHIE',
@@ -162,7 +109,7 @@ export const BLOG_POSTS: BlogPost[] = [
   },
 ];
 
-export const GALLERY_ITEMS: GalleryItem[] = [
+export const GALLERY_ITEMS = [
   {
     id: 'gal-1',
     image: '/src/assets/images/gallery/1.jpg',
@@ -194,3 +141,4 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     caption: 'Sunlit ruby watermelon lime slushy',
   },
 ];
+

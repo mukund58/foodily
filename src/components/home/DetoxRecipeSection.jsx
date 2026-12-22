@@ -1,11 +1,7 @@
-import React from 'react';
-import { DETOX_INGREDIENTS, type DetoxIngredient } from '../../data/foodilyData';
+import { DETOX_INGREDIENTS } from '../../data/foodilyData';
 import { SectionTitle } from '../common/SectionTitle';
 
-const IngredientRow: React.FC<{ item: DetoxIngredient; indented: boolean }> = ({
-  item,
-  indented,
-}) => {
+function IngredientRow({ item, indented }) {
   const isLeft = item.side === 'left';
   const paddingClass = isLeft
     ? `text-right pr-[120px] sm:pr-[126px] ${indented ? 'lg:pr-[165px]' : ''}`
@@ -31,9 +27,9 @@ const IngredientRow: React.FC<{ item: DetoxIngredient; indented: boolean }> = ({
       <p className="mt-1.5 text-[13px] leading-[1.65] text-[#5e5e5e]">{item.summary}</p>
     </div>
   );
-};
+}
 
-export const DetoxRecipeSection: React.FC = () => {
+export function DetoxRecipeSection() {
   const leftIngredients = DETOX_INGREDIENTS.filter((i) => i.side === 'left');
   const rightIngredients = DETOX_INGREDIENTS.filter((i) => i.side === 'right');
 
@@ -50,7 +46,7 @@ export const DetoxRecipeSection: React.FC = () => {
         alt=""
         aria-hidden="true"
         className="hidden lg:block absolute left-10 top-16 z-0 w-[220px] h-auto pointer-events-none select-none animate-mint-float"
-        style={{ ['--mint-rot' as string]: '-6deg' }}
+        style={{ '--mint-rot': '-6deg' }}
       />
       <img
         src="/src/assets/images/icons/icon-2.png"
@@ -63,7 +59,7 @@ export const DetoxRecipeSection: React.FC = () => {
         alt=""
         aria-hidden="true"
         className="hidden xl:block absolute right-[4%] bottom-0 z-0 w-[190px] h-auto pointer-events-none select-none animate-mint-float"
-        style={{ ['--mint-rot' as string]: '10deg', animationDelay: '1.1s' }}
+        style={{ '--mint-rot': '10deg', animationDelay: '1.1s' }}
       />
 
       <div className="relative z-10 max-w-[1160px] mx-auto px-5 sm:px-8">
@@ -106,4 +102,5 @@ export const DetoxRecipeSection: React.FC = () => {
       </div>
     </section>
   );
-};
+}
+

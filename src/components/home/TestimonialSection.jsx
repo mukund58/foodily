@@ -1,10 +1,10 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { TESTIMONIALS } from '../../data/foodilyData';
 import { wrapIndex } from '../../utils/catalog';
 import { SectionTitle } from '../common/SectionTitle';
 
-export const TestimonialSection: React.FC = () => {
+export function TestimonialSection() {
   const [testimonialIdx, setTestimonialIdx] = useState(0);
   const current = TESTIMONIALS[testimonialIdx];
 
@@ -92,4 +92,5 @@ export const TestimonialSection: React.FC = () => {
       </div>
     </section>
   );
-};
+}
+

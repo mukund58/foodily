@@ -1,18 +1,15 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { Mail, Phone } from 'lucide-react';
 import { isValidEmail } from '../../utils/catalog';
 
 const USEFUL_LINKS = ['Home', 'About us', 'Blogs', 'Terms Of Service', 'Privacy Policy'];
 const SOCIAL_LINKS = ['Facebook', 'Twitter', 'Instagram', 'Dribbble'];
 
-export const Footer: React.FC = () => {
+export function Footer() {
   const [footerEmail, setFooterEmail] = useState('');
-  const [footerStatus, setFooterStatus] = useState<{
-    type: 'idle' | 'error' | 'ok';
-    message: string;
-  }>({ type: 'idle', message: '' });
+  const [footerStatus, setFooterStatus] = useState({ type: 'idle', message: '' });
 
-  const handleFooterSubmit = (e: React.FormEvent) => {
+  const handleFooterSubmit = (e) => {
     e.preventDefault();
     if (!isValidEmail(footerEmail)) {
       setFooterStatus({ type: 'error', message: 'Please enter a valid email address.' });
@@ -135,4 +132,5 @@ export const Footer: React.FC = () => {
       </div>
     </footer>
   );
-};
+}
+
