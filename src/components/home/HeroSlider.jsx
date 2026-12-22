@@ -4,12 +4,12 @@ import { HERO_SLIDES } from '../../data/foodilyData';
 import { wrapIndex } from '../../utils/catalog';
 import { PillButton } from '../common/PillButton';
 
-export function HeroSlider() {
+export function HeroSlider({ ready = true }) {
   const [activeIndex, setActiveIndex] = useState(0);
   const [paused, setPaused] = useState(false);
 
   useEffect(() => {
-    if (paused) return;
+    if (!ready || paused) return;
     if (typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       return;
     }
@@ -17,7 +17,7 @@ export function HeroSlider() {
       setActiveIndex((prev) => wrapIndex(prev, 1, HERO_SLIDES.length));
     }, 6500);
     return () => window.clearInterval(timer);
-  }, [paused]);
+  }, [ready, paused]);
 
   const slide = HERO_SLIDES[activeIndex];
 
@@ -29,34 +29,49 @@ export function HeroSlider() {
       onMouseLeave={() => setPaused(false)}
       aria-label="Featured Smoothies Slider"
     >
-      <div key={slide.id} className="relative pt-20 sm:pt-28 lg:pt-[150px] pb-0">
+      <div
+        key={ready ? slide.id : 'preload'}
+        className={`relative pt-20 sm:pt-28 lg:pt-[150px] pb-0 ${ready ? '' : 'opacity-0'}`}
+      >
         <img
           src={slide.iconOne}
           alt=""
           aria-hidden="true"
-          className="hidden sm:block absolute top-0 right-0 w-[220px] md:w-[270px] lg:w-[312px] h-auto pointer-events-none select-none z-10 hero-anim-layer-right animate-leaf-sway"
+          className={`hidden sm:block absolute top-0 right-0 w-[220px] md:w-[270px] lg:w-[312px] h-auto pointer-events-none select-none z-10 ${
+            ready ? 'hero-anim-layer-right animate-leaf-sway' : ''
+          }`}
         />
         <img
           src={slide.iconTwo}
           alt=""
           aria-hidden="true"
-          className="hidden 2xl:block absolute left-4 bottom-24 w-[180px] h-auto pointer-events-none select-none z-10 hero-anim-layer-left"
+          className={`hidden 2xl:block absolute left-4 bottom-24 w-[180px] h-auto pointer-events-none select-none z-10 ${
+            ready ? 'hero-anim-layer-left' : ''
+          }`}
         />
 
         <div className="relative z-20 max-w-[1200px] w-full mx-auto px-5 sm:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 items-end gap-8 lg:gap-4">
             <div className="lg:col-span-6 lg:pb-36 lg:pl-12 xl:pl-16">
-              <h1 className="font-brush font-normal text-white text-[54px] sm:text-[84px] lg:text-[112px] leading-[1.08] select-none hero-anim-h1">
+              <h1
+                className={`font-brush font-normal text-white text-[54px] sm:text-[84px] lg:text-[112px] leading-[1.08] select-none ${
+                  ready ? 'hero-anim-h1' : ''
+                }`}
+              >
                 <span className="block">{slide.titleLine1}</span>
                 <span className="block">{slide.titleLine2}</span>
               </h1>
-              <p className="mt-5 text-[14px] leading-[1.7] text-white/95 max-w-[490px] hero-anim-text">
+              <p
+                className={`mt-5 text-[14px] leading-[1.7] text-white/95 max-w-[490px] ${
+                  ready ? 'hero-anim-text' : ''
+                }`}
+              >
                 {slide.description}
               </p>
-              <div className="mt-8 hero-anim-btn">
+              <div className={`mt-8 ${ready ? 'hero-anim-btn' : ''}`}>
                 <PillButton label={slide.ctaLabel} variant="style-one" href="#" />
               </div>
-              <div className="mt-10 lg:mt-16 hero-anim-icons">
+              <div className={`mt-10 lg:mt-16 ${ready ? 'hero-anim-icons' : ''}`}>
                 <img
                   src={slide.iconsStrip}
                   alt="Fresh seasonal fruit icons"
@@ -70,12 +85,16 @@ export function HeroSlider() {
                 src={slide.iconThree}
                 alt=""
                 aria-hidden="true"
-                className="hidden sm:block absolute -top-12 right-0 w-[140px] md:w-[170px] h-auto pointer-events-none select-none hero-anim-layer-right"
+                className={`hidden sm:block absolute -top-12 right-0 w-[140px] md:w-[170px] h-auto pointer-events-none select-none ${
+                  ready ? 'hero-anim-layer-right' : ''
+                }`}
               />
               <img
                 src={slide.mainImage}
                 alt={slide.mainAlt}
-                className="w-full max-w-[660px] lg:max-w-none lg:w-[106%] h-auto object-contain select-none hero-anim-bottle lg:mb-6"
+                className={`w-full max-w-[660px] lg:max-w-none lg:w-[106%] h-auto object-contain select-none lg:mb-6 ${
+                  ready ? 'hero-anim-bottle' : ''
+                }`}
               />
             </div>
           </div>
@@ -92,13 +111,14 @@ export function HeroSlider() {
                 type="button"
                 onClick={() => setActiveIndex(idx)}
                 aria-label={`Show slide 0${idx + 1}`}
-                className={`font-script text-[20px] pb-1 border-b-2 transition-all cursor-pointer ${
+                className={`inline-flex flex-col items-center font-brush text-[20px] leading-none transition-all cursor-pointer ${
                   active
-                    ? 'text-[#27272f] lg:text-white border-[#27272f] lg:border-white opacity-100 scale-110'
-                    : 'text-[#27272f]/45 lg:text-[#f6f0c8] border-transparent lg:opacity-45 hover:opacity-85'
+                    ? 'text-white opacity-100 scale-105'
+                    : 'text-[#f6f0c8] opacity-50 hover:opacity-85'
                 }`}
               >
-                0{idx + 1}
+                <span>0{idx + 1}</span>
+                {active && <span aria-hidden="true" className="mt-1 h-[2px] w-full rounded-full bg-white" />}
               </button>
             );
           })}
@@ -126,7 +146,7 @@ export function HeroSlider() {
 
       <div
         aria-hidden="true"
-        className="absolute bottom-0 inset-x-0 z-20 h-[90px] sm:h-[120px] lg:h-[164px] bg-repeat-x bg-bottom pointer-events-none select-none translate-y-[1px]"
+        className="absolute bottom-0 inset-x-0 z-20 h-[84px] sm:h-[120px] lg:h-[164px] bg-repeat-x bg-bottom bg-[length:auto_100%] pointer-events-none select-none translate-y-[1px]"
         style={{ backgroundImage: 'url("/src/assets/images/main-slider/pattern-1.png")' }}
       />
     </section>

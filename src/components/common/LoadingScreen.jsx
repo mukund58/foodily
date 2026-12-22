@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 
-export function LoadingScreen() {
+export function LoadingScreen({ onFinish }) {
   const [progress, setProgress] = useState(12);
   const [fading, setFading] = useState(false);
   const [visible, setVisible] = useState(true);
@@ -25,6 +25,7 @@ export function LoadingScreen() {
       finishTimer = window.setTimeout(() => {
         if (!active) return;
         setFading(true);
+        if (onFinish) onFinish();
         unmountTimer = window.setTimeout(() => {
           if (active) setVisible(false);
         }, 450);
@@ -61,7 +62,7 @@ export function LoadingScreen() {
       window.clearTimeout(finishTimer);
       window.clearTimeout(unmountTimer);
     };
-  }, []);
+  }, [onFinish]);
 
   if (!visible) return null;
 
@@ -111,4 +112,3 @@ export function LoadingScreen() {
     </div>
   );
 }
-

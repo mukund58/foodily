@@ -8,10 +8,10 @@ import { TestimonialSection } from '../components/home/TestimonialSection';
 import { BlogSection } from '../components/home/BlogSection';
 import { GalleryStripSection } from '../components/home/GalleryStripSection';
 
-export function HomePage() {
+export function HomePage({ ready = true }) {
   return (
     <>
-      <HeroSlider />
+      <HeroSlider ready={ready} />
       <JuiceShowcaseSection />
       <BeverageGridSection />
       <DealBannerSection />
@@ -23,4 +23,3 @@ export function HomePage() {
     </>
   );
 }
-

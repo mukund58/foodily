@@ -150,7 +150,7 @@ All animations are defined in `src/index.css` and orchestrated through React sta
    - **Why a loading bar shows**:
      - Prevents **FOUT** (Flash of Unstyled Text) and layout shifts while custom fonts (`LillyBelle`, `Poppins`, `Niconne`) and large hero/background imagery load.
      - Gives clear visual progress feedback (`12%` → `100%`) using Foodily's palette (`#beb996` sage backdrop, white logo, `#de9190` blush-to-`#91ad41` leaf pill bar) while `HomePage` mounts and preloads behind it.
-   - **Lifecycle**: Advances incrementally on an interval, waits for `window` `load`, `document.fonts.ready`, and a `650ms` minimum display (capped at `1800ms` so it never hangs), hits `100%`, fades out over `500ms`, and unmounts.
+   - **Lifecycle**: Advances incrementally on an interval, waits for `window` `load`, `document.fonts.ready`, and a `650ms` minimum display (capped at `1800ms` so it never hangs), hits `100%`, invokes `onFinish` (`ready = true` in `App.jsx` so `HeroSlider` starts its entrance animations and slide timer right as the curtain lifts), fades out over `500ms`, and unmounts.
 
 6. **Accessibility (`prefers-reduced-motion`)**:
    - `@media (prefers-reduced-motion: reduce)` disables all looping ambient and entrance animations (`animation: none !important`), and `HeroSlider` disables automatic slide rotation when reduced motion is preferred.
