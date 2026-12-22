@@ -31,7 +31,7 @@ export function HeroSlider({ ready = true }) {
     >
       <div
         key={ready ? slide.id : 'preload'}
-        className={`relative pt-20 sm:pt-28 lg:pt-[150px] pb-0 ${ready ? '' : 'opacity-0'}`}
+        className={`relative pt-20 sm:pt-28 lg:pt-[145px] pb-0 ${ready ? '' : 'opacity-0'}`}
       >
         <img
           src={slide.iconOne}
@@ -45,14 +45,14 @@ export function HeroSlider({ ready = true }) {
           src={slide.iconTwo}
           alt=""
           aria-hidden="true"
-          className={`hidden 2xl:block absolute left-4 bottom-24 w-[180px] h-auto pointer-events-none select-none z-10 ${
+          className={`hidden 2xl:block absolute left-4 min-[1750px]:left-12 bottom-[100px] w-[210px] min-[1750px]:w-[300px] h-auto pointer-events-none select-none z-10 ${
             ready ? 'hero-anim-layer-left' : ''
           }`}
         />
 
         <div className="relative z-20 max-w-[1200px] w-full mx-auto px-5 sm:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 items-end gap-8 lg:gap-4">
-            <div className="lg:col-span-6 lg:pb-36 lg:pl-12 xl:pl-16">
+            <div className="lg:col-span-6 lg:pb-32 lg:pt-6">
               <h1
                 className={`font-brush font-normal text-white text-[54px] sm:text-[84px] lg:text-[112px] leading-[1.08] select-none ${
                   ready ? 'hero-anim-h1' : ''
@@ -62,7 +62,7 @@ export function HeroSlider({ ready = true }) {
                 <span className="block">{slide.titleLine2}</span>
               </h1>
               <p
-                className={`mt-5 text-[14px] leading-[1.7] text-white/95 max-w-[490px] ${
+                className={`mt-4 text-[14px] leading-[1.7] text-white/95 max-w-[470px] ${
                   ready ? 'hero-anim-text' : ''
                 }`}
               >
@@ -71,7 +71,7 @@ export function HeroSlider({ ready = true }) {
               <div className={`mt-8 ${ready ? 'hero-anim-btn' : ''}`}>
                 <PillButton label={slide.ctaLabel} variant="style-one" href="#" />
               </div>
-              <div className={`mt-10 lg:mt-16 ${ready ? 'hero-anim-icons' : ''}`}>
+              <div className={`mt-10 lg:mt-14 ${ready ? 'hero-anim-icons' : ''}`}>
                 <img
                   src={slide.iconsStrip}
                   alt="Fresh seasonal fruit icons"
@@ -85,14 +85,14 @@ export function HeroSlider({ ready = true }) {
                 src={slide.iconThree}
                 alt=""
                 aria-hidden="true"
-                className={`hidden sm:block absolute -top-12 right-0 w-[140px] md:w-[170px] h-auto pointer-events-none select-none ${
+                className={`hidden sm:block absolute -top-10 right-0 w-[140px] md:w-[177px] h-auto pointer-events-none select-none ${
                   ready ? 'hero-anim-layer-right' : ''
                 }`}
               />
               <img
                 src={slide.mainImage}
                 alt={slide.mainAlt}
-                className={`w-full max-w-[660px] lg:max-w-none lg:w-[106%] h-auto object-contain select-none lg:mb-6 ${
+                className={`w-full max-w-[660px] lg:max-w-none lg:w-[112%] lg:-mr-6 h-auto object-contain select-none mb-8 lg:mb-0 ${
                   ready ? 'hero-anim-bottle' : ''
                 }`}
               />
@@ -101,8 +101,8 @@ export function HeroSlider({ ready = true }) {
         </div>
       </div>
 
-      <div className="relative z-30 max-w-[1200px] w-full mx-auto px-5 sm:px-8 pb-20 sm:pb-24 lg:pb-28 -mt-4 lg:-mt-16 flex items-center justify-between pointer-events-none">
-        <div className="flex items-center gap-6 mx-auto lg:mx-0 lg:ml-16 pointer-events-auto">
+      <div className="absolute bottom-[94px] sm:bottom-[128px] lg:bottom-[152px] inset-x-0 z-30 max-w-[1200px] w-full mx-auto px-5 sm:px-8 flex items-center justify-between pointer-events-none">
+        <div className="flex items-center gap-6 mx-auto lg:mx-0 pointer-events-auto">
           {HERO_SLIDES.map((item, idx) => {
             const active = idx === activeIndex;
             return (
